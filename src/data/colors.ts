@@ -6,6 +6,27 @@ export interface ColorMapping {
   label: string;
 }
 
+export interface NoteMapEntry {
+  hue: number;
+  label: PitchClass;
+  symbolId: string;
+}
+
+export const NOTE_MAP: Record<PitchClass, NoteMapEntry> = {
+  'C':  { hue: 0,   label: 'C',  symbolId: 'nC' },
+  'C#': { hue: 30,  label: 'C#', symbolId: 'nCs' },
+  'D':  { hue: 60,  label: 'D',  symbolId: 'nD' },
+  'D#': { hue: 90,  label: 'D#', symbolId: 'nDs' },
+  'E':  { hue: 120, label: 'E',  symbolId: 'nE' },
+  'F':  { hue: 150, label: 'F',  symbolId: 'nF' },
+  'F#': { hue: 180, label: 'F#', symbolId: 'nFs' },
+  'G':  { hue: 210, label: 'G',  symbolId: 'nG' },
+  'G#': { hue: 240, label: 'G#', symbolId: 'nGs' },
+  'A':  { hue: 270, label: 'A',  symbolId: 'nA' },
+  'A#': { hue: 300, label: 'A#', symbolId: 'nAs' },
+  'B':  { hue: 330, label: 'B',  symbolId: 'nB' },
+};
+
 export const defaultColorMapping: ColorMapping[] = [
   { pitch: 'C', color: '#FF0000', label: 'Red' },
   { pitch: 'C#', color: '#FF8800', label: 'Orange' },

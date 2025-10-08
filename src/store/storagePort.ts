@@ -6,6 +6,11 @@ export interface MasteryRecord {
   streak: number;
   nextDue: number;
   lastReviewed?: number;
+  // Note-specific fields
+  exposures?: number;
+  elo_letter?: number;
+  elo_symbol?: number;
+  elo_dual?: number;
 }
 
 export interface MappingProfile {
