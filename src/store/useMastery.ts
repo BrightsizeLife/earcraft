@@ -10,6 +10,8 @@ interface MasteryState {
   updateMastery: (conceptId: string, update: Partial<MasteryRecord>) => Promise<void>;
   incrementStreak: (conceptId: string) => Promise<void>;
   resetStreak: (conceptId: string) => Promise<void>;
+  incrementExposures: (conceptId: string) => Promise<void>;
+  getExposures: (conceptId: string) => number;
 }
 
 export const useMastery = create<MasteryState>((set, get) => ({
@@ -32,6 +34,10 @@ export const useMastery = create<MasteryState>((set, get) => ({
       streak: 0,
       nextDue: 0, // Due immediately
       lastReviewed: undefined,
+      exposures: 0,
+      elo_letter: DEFAULT_ELO,
+      elo_symbol: DEFAULT_ELO,
+      elo_dual: DEFAULT_ELO,
     };
   },
 
@@ -57,5 +63,17 @@ export const useMastery = create<MasteryState>((set, get) => ({
     await get().updateMastery(conceptId, {
       streak: 0,
     });
+  },
+
+  incrementExposures: async (conceptId: string) => {
+    const current = get().getMastery(conceptId);
+    await get().updateMastery(conceptId, {
+      exposures: (current.exposures || 0) + 1,
+    });
+  },
+
+  getExposures: (conceptId: string) => {
+    const mastery = get().getMastery(conceptId);
+    return mastery.exposures || 0;
   },
 }));
